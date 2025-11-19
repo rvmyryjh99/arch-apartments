@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arch Apartments Ltd. - Seer Luxury</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #8B7355; /* Elegant bronze */
+            --secondary: #2C3E50; /* Deep navy */
+            --accent: #C19A6B; /* Warm gold */
+            --light: #F8F5F2; /* Off-white */
+            --dark: #1A1A1A; /* Near black */
+            --text: #333333; /* Dark gray for text */
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #1E2A36;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url("ext.jpg") no-repeat center center/cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .motto {
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-top: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Packages Section */
+        .packages {
+            background-color: var(--light);
+        }
+
+        .package-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .package-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .package-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .package-card:hover .package-image img {
+            transform: scale(1.1);
+        }
+
+        .package-content {
+            padding: 25px;
+        }
+
+        .package-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .package-features {
+            margin: 20px 0;
+        }
+
+        .package-features li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .package-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-category {
+            margin-top: 60px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+            border-bottom-color: var(--accent);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            color: var(--accent);
+        }
+
+        .contact-details {
+            margin: 20px 0;
+        }
+
+        .contact-details li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-details i {
+            margin-right: 15px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo h2 {
+            color: var(--accent);
+            border: none;
+        }
+
+        .footer-links h3,
+        .footer-social h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text, .about-image {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Arch <span>Apartments</span></h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Experience Seer Luxury</h1>
+            <p>Arch Apartments Ltd. offers premium accommodation, receptions, and conference facilities in the heart of Kampala. Discover our elegant venues for your special occasions.</p>
+            <a href="#packages" class="btn">Explore Our Packages</a>
+            <p class="motto">Seer Luxury - Where Elegance Meets Comfort</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="text-center">About Arch Apartments</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Located at Plot 220 Sebowa Zone Kinawataka Road, Ntinda, P.O. Box 70159, Kampala, Arch Apartments Ltd. stands as a premier destination for those seeking quality accommodation, receptions, and conference facilities.</p>
+                    <p>Our commitment to excellence and attention to detail ensures that every event hosted at our venue becomes a memorable experience. From intimate gatherings to grand celebrations, we provide the perfect backdrop for your special moments.</p>
+                    <p>With our "Seer Luxury" philosophy, we blend sophisticated elegance with warm hospitality, creating an atmosphere that exceeds expectations and leaves a lasting impression on all our guests.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for your photo - replace with your actual image -->
+                    <img src="ext2.jpg" alt="Arch Apartments Exterior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <h2 class="text-center">Our Premium Packages</h2>
+            <p class="text-center">Choose from our carefully curated packages designed to make your event extraordinary</p>
+            
+            <div class="package-cards">
+                <!-- Wedding Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <!-- Placeholder for your wedding venue photo -->
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Wedding Venue">
+                    </div>
+                    <div class="package-content">
+                        <h3>Comprehensive Wedding Package</h3>
+                        <div class="package-price">150,000 UGX per person</div>
+                        <p>Your dream wedding deserves a spectacular setting. Our comprehensive package ensures every detail is perfectly arranged for your special day.</p>
+                        <ul class="package-features">
+                            <li>Venue hire with tents, chairs, and round tables</li>
+                            <li>3 Bridal Cars (Jaguar or Mercedes Benz)</li>
+                            <li>Music System & Public Address</li>
+                            <li>15-item buffet with soft drinks</li>
+                            <li>Bridal suite for 1 night (Bed & Breakfast)</li>
+                            <li>Changing rooms for men & women</li>
+                            <li>10-seater round tables with armless chairs</li>
+                            <li>Standby generator</li>
+                            <li>Guaranteed security</li>
+                            <li>Ample parking for 300 cars</li>
+                        </ul>
+                        <a href="#contact" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Party Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <!-- Placeholder for your party venue photo -->
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Party Venue">
+                    </div>
+                    <div class="package-content">
+                        <h3>Party Package</h3>
+                        <div class="package-price">100,000 UGX per person</div>
+                        <p>Celebrate in style with our party package that combines vibrant atmosphere with premium amenities for an unforgettable experience.</p>
+                        <ul class="package-features">
+                            <li>Venue hire with tents, chairs, and fixtures</li>
+                            <li>Music system and public address system</li>
+                            <li>15-item buffet with soft drinks</li>
+                            <li>Changing room facilities</li>
+                            <li>10-seater round tables with armless chairs</li>
+                            <li>Standby generator</li>
+                            <li>Ample parking for 300 cars</li>
+                        </ul>
+                        <a href="#contact" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Conference Package -->
+                <div class="package-card">
+                    <div class="package-image">
+                        <!-- Placeholder for your conference venue photo -->
+                        <img src="meet.jpeg" alt="Conference Venue">
+                    </div>
+                    <div class="package-content">
+                        <h3>Conference Package</h3>
+                        <div class="package-price">60,000 UGX per person</div>
+                        <p>Host productive and comfortable meetings with our conference package, designed to support both focus and collaboration.</p>
+                        <ul class="package-features">
+                            <li>Hall hire with flip chart</li>
+                            <li>Writing pads, pens, and prints</li>
+                            <li>Catering for breaks (morning tea, lunch, evening tea)</li>
+                            <li>15-item buffet</li>
+                            <li>PA system</li>
+                            <li>Free Wi-Fi</li>
+                            <li>Simple amenities</li>
+                            <li>Parking facilities</li>
+                        </ul>
+                        <a href="#contact" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="text-center">Our Gallery</h2>
+            <p class="text-center">Take a visual journey through our exquisite facilities and culinary offerings</p>
+            
+            <div class="gallery-category">
+                <h3 class="text-center">Venue & Facilities</h3>
+                <div class="gallery-grid">
+                    <!-- Placeholders for your 7 environment/infrastructure photos -->
+                    <div class="gallery-item">
+                        <img src="pic1.jpg" alt="Reception Area">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="pic2.jpg" alt="Outdoor Space">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="pic3.jpg" alt="Accommodation">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="pic4.jpg" alt="Event Setup">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="plates.jpg" alt="Bridal Suite">
+                    </div>
+                   </div>
+                   </div> 
+            
+            <div class="gallery-category">
+                <h3 class="text-center">Culinary Excellence</h3>
+                <div class="gallery-grid">
+                    <!-- Placeholders for your 3 food photos -->
+                    <div class="gallery-item">
+                        <img src="foods.jpeg" alt="Buffet Spread">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="rice.jpg" alt="Gourmet Dishes">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="meat.jpg" alt="Dessert Selection">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="text-center">Get In Touch</h2>
+            <p class="text-center">Reach out to us to book your event or for any inquiries</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Plot 220 Sebowa Zone Kinawataka Road, Ntinda, P.O. Box 70159, Kampala</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>039 2 175 496</span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <span><a href="https://wa.me/256776515384" target="_blank">+256 776 515384</a></span>
+                        </li>
+                        <li>
+                            <i class="fas fa-fax"></i>
+                            <span>0414 - 287729</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@archapartments.com</span>
+                        </li>
+                    </ul>
+                    
+                    <h3>Business Hours</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="far fa-clock"></i>
+                            <span>Monday - Sunday: 8:00 AM - 10:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+    <h3>Book via WhatsApp</h3>
+    <p>Fill out this form and we'll redirect you to WhatsApp to complete your booking</p>
+    <form id="whatsapp-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="tel" id="phone" placeholder="Your Phone Number" required>
+        <select id="package" required>
+            <option value="" disabled selected>Select Package</option>
+            <option value="Wedding Package (150,000 UGX)">Wedding Package (150,000 UGX)</option>
+            <option value="Party Package (100,000 UGX)">Party Package (100,000 UGX)</option>
+            <option value="Conference Package (60,000 UGX)">Conference Package (60,000 UGX)</option>
+        </select>
+        <input type="date" id="event-date" placeholder="Preferred Event Date" required>
+        <textarea id="message" placeholder="Additional Details (number of guests, special requirements, etc.)" rows="4"></textarea>
+        <button type="submit" class="btn btn-secondary">Send via WhatsApp</button>
+    </form>
+</div>
+
+<script>
+// WhatsApp Form Handler
+document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const package = document.getElementById('package').value;
+    const eventDate = document.getElementById('event-date').value;
+    const message = document.getElementById('message').value;
+    
+    // Create the WhatsApp message
+    const whatsappMessage = Hello Arch Apartments! I would like to book:\n\n*Name:* ${name}\n*Email:* ${email}\n*Phone:* ${phone}\n*Package:* ${package}\n*Event Date:* ${eventDate}\n*Message:* ${message};
+    
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+    
+    // Your WhatsApp number (remove any spaces or special characters)
+    const whatsappNumber = '256776515384';
+    
+    // Redirect to WhatsApp
+    window.open(https://wa.me/${whatsappNumber}?text=${encodedMessage}, '_blank');
+});
+</script>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Arch Apartments</h2>
+                    <p>Seer Luxury - Where Elegance Meets Comfort</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Our Packages</h3>
+                    <ul>
+                        <li><a href="#packages">Wedding Package</a></li>
+                        <li><a href="#packages">Party Package</a></li>
+                        <li><a href="#packages">Conference Package</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Arch Apartments Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
